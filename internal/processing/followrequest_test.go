@@ -55,7 +55,7 @@ func (suite *FollowRequestTestSuite) TestFollowRequestAccept() {
 	err := suite.db.Put(suite.T().Context(), fr)
 	suite.NoError(err)
 
-	relationship, errWithCode := suite.processor.Account().FollowRequestAccept(
+	relationship, errWithCode := suite.processor.Common().FollowRequestAccept(
 		suite.T().Context(),
 		requestingAccount,
 		targetAccount.ID,
@@ -141,7 +141,7 @@ func (suite *FollowRequestTestSuite) TestFollowRequestReject() {
 	err := suite.db.Put(suite.T().Context(), fr)
 	suite.NoError(err)
 
-	relationship, errWithCode := suite.processor.Account().FollowRequestReject(
+	relationship, errWithCode := suite.processor.Common().FollowRequestReject(
 		suite.T().Context(),
 		requestingAccount,
 		targetAccount.ID,

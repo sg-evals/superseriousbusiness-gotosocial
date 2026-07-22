@@ -86,6 +86,6 @@ func (m *Module) AccountThemesGETHandler(c *httputil.Context) {
 	}
 
 	// Retrieve available themes.
-	themes := m.processor.Account().ThemesGet()
+	themes := m.processor.Common().ThemesGet()
 	httputil.JSON(c, http.StatusOK, themes)
 }

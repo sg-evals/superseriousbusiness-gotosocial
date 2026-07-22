@@ -114,7 +114,7 @@ func (m *Module) AccountRelationshipsGETHandler(c *httputil.Context) {
 	relationships := []apimodel.Relationship{}
 
 	for _, targetAccountID := range targetAccountIDs {
-		r, errWithCode := m.processor.Account().RelationshipGet(c, authed.Account, targetAccountID)
+		r, errWithCode := m.processor.Common().APIRelationship(c, authed.Account, targetAccountID)
 		if errWithCode != nil {
 			apiutil.ErrorHandler(c, m.templates, errWithCode)
 			return

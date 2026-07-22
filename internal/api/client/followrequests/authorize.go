@@ -104,7 +104,7 @@ func (m *Module) FollowRequestAuthorizePOSTHandler(c *httputil.Context) {
 		return
 	}
 
-	relationship, errWithCode := m.processor.Account().FollowRequestAccept(c, authed.Account, originAccountID)
+	relationship, errWithCode := m.processor.Common().FollowRequestAccept(c, authed.Account, originAccountID)
 	if errWithCode != nil {
 		apiutil.ErrorHandler(c, m.templates, errWithCode)
 		return
