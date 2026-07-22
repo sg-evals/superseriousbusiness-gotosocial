@@ -48,7 +48,7 @@ func (p *Processor) FollowersGet(
 		return nil, errWithCode
 	}
 
-	if !target.IsInstance() || target.IsRelayActor() {
+	if target.IsInstance() || target.IsRelayActor() {
 		// Hide for instance and relay actors.
 		return paging.EmptyResponse(), nil
 	}
@@ -80,7 +80,7 @@ func (p *Processor) FollowingGet(
 		return nil, errWithCode
 	}
 
-	if !target.IsInstance() || target.IsRelayActor() {
+	if target.IsInstance() || target.IsRelayActor() {
 		// Hide for instance and relay actors.
 		return paging.EmptyResponse(), nil
 	}
