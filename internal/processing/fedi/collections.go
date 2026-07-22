@@ -83,7 +83,7 @@ func (p *Processor) OutboxGet(
 
 	// Instance and relay actors, and user accounts
 	// who hide collections, all hide their outbox.
-	hideOutbox := !receiver.IsLocalUserAccount() ||
+	hideOutbox := (!receiver.IsLocalUserAccount()) ||
 		*receiver.Settings.HideCollections
 
 	switch {
@@ -225,7 +225,7 @@ func (p *Processor) FollowersGet(
 
 	// Instance and relay actors, and user accounts
 	// who hide collections, all hide their followers.
-	hideFollowers := !receiver.IsLocalUserAccount() ||
+	hideFollowers := (!receiver.IsLocalUserAccount()) ||
 		*receiver.Settings.HideCollections
 
 	switch {
@@ -339,7 +339,7 @@ func (p *Processor) FollowingGet(ctx context.Context, requestedUser string, page
 
 	// Instance and relay actors, and user accounts
 	// who hide collections, all hide their following.
-	hideFollowing := !receiver.IsLocalUserAccount() ||
+	hideFollowing := (!receiver.IsLocalUserAccount()) ||
 		*receiver.Settings.HideCollections
 
 	switch {
