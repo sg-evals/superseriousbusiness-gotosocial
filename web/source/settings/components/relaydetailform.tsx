@@ -27,7 +27,7 @@ import UsernameLozenge from "./username-lozenge";
 import { useBoolInput, useTextInput, useValue } from "../lib/form";
 import { Checkbox, TextInput } from "./form/inputs";
 import useFormSubmit from "../lib/form/submit";
-import RelayFlags from "./relayflags";
+import RelayFlagsForm from "./relayflags";
 import { DateTimeMinute } from "./datetime";
 
 interface RelayDetailFormProps {
@@ -85,7 +85,7 @@ export default function RelayDetailForm({
 				</div>
 			</dl>
 			<form onSubmit={submit}>
-				<RelayFlags
+				<RelayFlagsForm
 					verb={verb}
 					form_field_public={form.public}
 					form_field_unlisted={form.unlisted}

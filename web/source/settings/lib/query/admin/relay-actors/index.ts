@@ -17,7 +17,7 @@
 	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-import { RelayActor } from "../../../types/relay";
+import { RelayActor, RelayActorCreateRequest, RelayActorUpdateRequest, RelayMatcherCreateUpdateRequest } from "../../../types/relay";
 import { gtsApi } from "../../gts-api";
 
 const extended = gtsApi.injectEndpoints({
@@ -33,7 +33,92 @@ const extended = gtsApi.injectEndpoints({
 						{ type: "RelayActor", id: "LIST" }
 					]
 					: [{ type: "RelayActor", id: "LIST" }]
-		})
+		}),
+
+		relayActor: build.query<RelayActor, string>({
+			query: (id) => ({
+				url: `/api/v1/admin/relay_actors/${id}`
+			}),
+			providesTags: (_res, _error, id) => [{ type: "RelayActor", id }]
+		}),
+
+		createRelayActor: build.mutation<RelayActor, RelayActorCreateRequest>({
+			query: (formData) => {
+				return {
+					method: "POST",
+					url: `/api/v1/admin/relay_actors`,
+					asForm: true,
+					body: formData,
+					discardEmpty: true,
+				};
+			},
+			invalidatesTags: (_res) => [{ type: "RelayActor", id: "LIST" }],
+		}),
+
+		updateRelayActor: build.mutation<RelayActor, {id: string} & RelayActorUpdateRequest>({
+			query: ({ id, ...formData}) => {
+				return {
+					method: "PUT",
+					url: `/api/v1/admin/relay_actors/${id}`,
+					asForm: true,
+					body: formData,
+					// Don't discardEmpty when updating, as we
+					// want to be able to set "false" booleans.
+					discardEmpty: false,
+				};
+			},
+			invalidatesTags: (res) =>
+				res
+					? [
+						{ type: "RelayActor", id: "LIST" },
+						{ type: "RelayActor", id: res.id },
+					]
+					: [{ type: "RelayActor", id: "LIST" }]
+		}),
+
+		deleteRelayActor: build.mutation<RelayActor, string>({
+			query: (id) => ({
+				method: "DELETE",
+				url: `/api/v1/admin/relay_actors/${id}`
+			}),
+			invalidatesTags: (_res, _error, id) => [
+				{ type: "RelayActor", id: "LIST" },
+				{ type: "RelayActor", id }
+			]
+		}),
+
+		createRelayActorMatcher: build.mutation<RelayActor, {id: string} & RelayMatcherCreateUpdateRequest>({
+			query: ({ id, ...formData}) => {
+				return {
+					method: "POST",
+					url: `/api/v1/admin/relay_actors/${id}/matchers`,
+					asForm: true,
+					body: formData,
+					discardEmpty: true,
+				};
+			},
+			invalidatesTags: (res) =>
+				res
+					? [
+						{ type: "RelayActor", id: "LIST" },
+						{ type: "RelayActor", id: res.id },
+					]
+					: [{ type: "RelayActor", id: "LIST" }]
+		}),
+
+		deleteRelayActorMatcher: build.mutation<RelayActor, { id: string, matcherID: string }>({
+			query: ({ id, matcherID }) => ({
+				method: "DELETE",
+				url: `/api/v1/admin/relay_actors/${id}/matchers/${matcherID}`
+			}),
+			invalidatesTags: (res) =>
+				res
+					? [
+						{ type: "RelayActor", id: "LIST" },
+						{ type: "RelayActor", id: res.id },
+					]
+					: [{ type: "RelayActor", id: "LIST" }]
+		}),
 	}),
 });
 
@@ -42,6 +127,12 @@ const extended = gtsApi.injectEndpoints({
  */
 const useRelayActorsQuery = extended.useRelayActorsQuery;
 
+/**
+ * 
+ */
+const useCreateRelayActorMutation = extended.useCreateRelayActorMutation;
+
 export {
 	useRelayActorsQuery,
+	useCreateRelayActorMutation,
 };

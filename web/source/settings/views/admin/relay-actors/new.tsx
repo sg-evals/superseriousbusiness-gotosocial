@@ -18,8 +18,30 @@
 */
 
 import React from "react";
+import RelayNew from "../../../components/relaynew";
+import { useCreateRelayActorMutation } from "../../../lib/query/admin/relay-actors";
 
 export default function RelayActorNew() {
-	return <></>;
+	return (
+		<RelayNew
+			relayType="Actor"
+			verb="relay"
+			helpBlurb={
+				<>
+					<p>
+						You can use this form to create a new relay actor on this instance, which can be used to relay posts to and from (remote) instances.
+						<br/>For help with this form and its various flags, see the documentation section <a
+							href="https://docs.gotosocial.org/en/stable/admin/relay_actors/#create-a-relay-actor"
+							target="_blank"
+							rel="noreferrer"
+						>
+							create a relay actor (opens in a new tab)
+						</a>.
+					</p>
+				</>
+			}
+			createHook={useCreateRelayActorMutation}
+		/>
+	);
 }
 

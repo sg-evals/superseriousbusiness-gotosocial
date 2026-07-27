@@ -18,7 +18,121 @@
 */
 
 import React from "react";
+import { useRelayActorsQuery } from "../../../lib/query/admin/relay-actors";
+import Loading from "../../../components/loading";
+import { Error } from "../../../components/error";
+import { PageableList } from "../../../components/pageable-list";
+import { RelayActor } from "../../../lib/types/relay";
+import { useLocation } from "wouter";
+import { RelayFlagsInfoListEntry } from "../../../components/relaylistentry";
 
 export default function RelayActorsOverview() {
-	return <></>;
+	
+	const {
+		data,
+		isLoading,
+		isFetching,
+		isSuccess,
+		isError,
+		error,
+	} = useRelayActorsQuery();
+	
+	if (isLoading || isFetching) {
+		return <Loading />;
+	}
+
+	if (isError) {
+		return <Error error={error} />;
+	}
+
+	if (data === undefined) {
+		throw "undefined data";
+	}
+
+	const itemToEntry = (actor: RelayActor) => {
+		return <RelayActorListEntry actor={actor} />;
+	};
+	
+	return (
+		<div className="relay-actors">
+			<div className="form-section-docs">
+				<h1>Relay Actors</h1>
+				<p>
+					On this page you can see an overview of relay actors that have been created
+					on this instance in order to relay posts to and from (remote) instances.
+				</p>
+				<a
+					href="https://docs.gotosocial.org/en/stable/admin/relay_actors/"
+					target="_blank"
+					className="docslink"
+					rel="noreferrer"
+				>
+					Learn more about relay actors (opens in a new tab)
+				</a>
+			</div>
+			<PageableList
+				isLoading={isLoading}
+				isFetching={isFetching}
+				isSuccess={isSuccess}
+				isError={isError}
+				error={error}
+				items={data}
+				itemToEntry={itemToEntry}
+				emptyMessage="There are no relay actors yet."
+			/>
+		</div>
+	);
+}
+
+function RelayActorListEntry({ actor }: { actor: RelayActor }) {
+	const [ location, setLocation ] = useLocation();
+	
+	const onClick = (e) => {
+		e.preventDefault();
+		// When clicking on a relay actor,
+		// go to the detail view for it.
+		setLocation(`/${actor.id}`, {
+			// Store the back location in
+			// history so the detail view
+			// can use it to return here.
+			state: { backLocation: location }
+		});
+	};
+
+	return (
+		<span
+			className="pseudolink relay-connection entry"
+			aria-label=""
+			title=""
+			onClick={onClick}
+			onKeyDown={(e) => {
+				if (e.key === "Enter") {
+					e.preventDefault();
+					onClick(e);
+				}
+			}}
+			role="link"
+			tabIndex={0}
+			key={conn.id}
+		>
+			<dl className="info-list">
+				<div className="info-list-entry">
+					<dt>Username:</dt>
+					<dd className="text-cutoff">{actor.relay_actor_uri}</dd>
+				</div>
+				<div className="info-list-entry">
+					<dt>Matchers:</dt>
+					<dd>{actor.matchers.length}</dd>
+				</div>
+				<RelayFlagsInfoListEntry
+					public={actor.public}
+					unlisted={actor.unlisted}
+					match_by_default={actor.match_by_default}
+					ignore_sensitive={actor.ignore_sensitive}
+					ignore_media={actor.ignore_media}
+					ignore_replies={actor.ignore_replies}
+				/>
+			</dl>
+		</span>
+	);
 }
