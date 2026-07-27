@@ -267,7 +267,7 @@ func (p *Processor) RelayActorCreate(
 	return p.apiRelayActor(ctx, relayActor)
 }
 
-func (p *Processor) RelayActorsGet(ctx context.Context) (*apimodel.PageableResponse, gtserror.WithCode) {
+func (p *Processor) RelayActorsGet(ctx context.Context) ([]*apimodel.RelayActor, gtserror.WithCode) {
 	relayActors, err := p.state.DB.GetRelayActors(ctx)
 	if err != nil && !errors.Is(err, db.ErrNoEntries) {
 		err := gtserror.Newf("db error getting relay actors: %w", err)
@@ -276,10 +276,10 @@ func (p *Processor) RelayActorsGet(ctx context.Context) (*apimodel.PageableRespo
 
 	l := len(relayActors)
 	if l == 0 {
-		return paging.EmptyResponse(), nil
+		return make([]*apimodel.RelayActor, 0), nil
 	}
 
-	items := make([]any, 0, l)
+	items := make([]*apimodel.RelayActor, 0, l)
 	for _, actor := range relayActors {
 		item, errWithCode := p.apiRelayActor(ctx, actor)
 		if errWithCode != nil {
@@ -288,10 +288,7 @@ func (p *Processor) RelayActorsGet(ctx context.Context) (*apimodel.PageableRespo
 		items = append(items, item)
 	}
 
-	return paging.PackageResponse(paging.ResponseParams{
-		Items: items,
-		Path:  "/api/v1/admin/relay_actors",
-	}), nil
+	return items, nil
 }
 
 func (p *Processor) RelayActorGet(

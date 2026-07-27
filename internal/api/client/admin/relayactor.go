@@ -104,11 +104,7 @@ func (m *Module) RelayActorsGETHandler(c *httputil.Context) {
 		return
 	}
 
-	if resp.LinkHeader != "" {
-		c.W.Header().Set("Link", resp.LinkHeader)
-	}
-
-	httputil.JSON(c, http.StatusOK, resp.Items)
+	httputil.JSON(c, http.StatusOK, resp)
 }
 
 // RelayActorGETHandler swagger:operation GET /api/v1/admin/relay_actors/{id} adminRelayActorGet
