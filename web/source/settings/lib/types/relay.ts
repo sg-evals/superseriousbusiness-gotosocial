@@ -165,3 +165,7 @@ export interface RelayMatcherCreateUpdateRequest {
 	 */
 	exclude?: boolean;
 } 
+
+export interface RelayActor extends RelayConnection {
+	
+}
