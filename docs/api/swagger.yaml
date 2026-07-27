@@ -9602,6 +9602,7 @@ paths:
                 - description: The desired username for the relay actor account. Will be prefixed with "relay." to form the final username. Eg., "username=example" results in username "relay.example".
                   in: formData
                   name: username
+                  type: string
                 - description: Relay actor account should be made discoverable and shown in the profile directory (if enabled).
                   in: formData
                   name: discoverable

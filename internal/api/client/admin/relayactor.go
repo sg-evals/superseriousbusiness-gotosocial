@@ -230,6 +230,7 @@ func (m *Module) RelayActorGETHandler(c *httputil.Context) {
 //			The desired username for the relay actor account.
 //			Will be prefixed with "relay." to form the final username.
 //			Eg., "username=example" results in username "relay.example".
+//		type: string
 //	-
 //		name: discoverable
 //		in: formData
