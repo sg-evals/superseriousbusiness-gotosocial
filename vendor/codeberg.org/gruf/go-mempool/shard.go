@@ -38,9 +38,7 @@ func (p *PoolShard[T]) Put(t *T) {
 }
 
 // Original returns a reference to the shard's origin pool.
-func (p *PoolShard[T]) Original() *Pool[T] {
-	return p.original
-}
+func (p *PoolShard[T]) Original() *Pool[T] { return p.original }
 
 // UnsafePoolShard contains a reference to an original
 // UnsafePool, but with its own separate fast-access ring
@@ -62,14 +60,16 @@ type shard_internal struct {
 
 func (s *UnsafePoolShard) Get() unsafe.Pointer {
 	pid := procPin()
-	ptr := s.ring.local(pid).Swap(nil)
+	elem, pid := s.ring.local(pid)
+	ptr := elem.Swap(nil)
 
 	if s.pool == nil || ptr != nil {
 		procUnpin()
 		return ptr
 	}
 
-	ptr = s.pool.ring.local(pid).Swap(nil)
+	elem, pid = s.pool.ring.local(pid)
+	ptr = elem.Swap(nil)
 	procUnpin()
 
 	if ptr != nil {
@@ -85,14 +85,16 @@ func (s *UnsafePoolShard) Get() unsafe.Pointer {
 
 func (s *UnsafePoolShard) Put(ptr unsafe.Pointer) {
 	pid := procPin()
-	ptr = s.ring.local(pid).Swap(ptr)
+	elem, pid := s.ring.local(pid)
+	ptr = elem.Swap(ptr)
 
 	if s.pool == nil || ptr == nil {
 		procUnpin()
 		return
 	}
 
-	ptr = s.pool.ring.local(pid).Swap(ptr)
+	elem, pid = s.pool.ring.local(pid)
+	ptr = elem.Swap(ptr)
 	procUnpin()
 
 	if ptr == nil {
@@ -105,9 +107,7 @@ func (s *UnsafePoolShard) Put(ptr unsafe.Pointer) {
 }
 
 // Original returns a reference to the shard's origin pool.
-func (s *UnsafePoolShard) Original() *UnsafePool {
-	return s.pool
-}
+func (s *UnsafePoolShard) Original() *UnsafePool { return s.pool }
 
 // Release will release resources of this particular shard.
 func (s *UnsafePoolShard) Release() { s.ring.clear() }
